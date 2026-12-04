@@ -3,4 +3,12 @@
 __pycache__/
 *.pyc
 data/DataCoSupplyChainDataset.csv
+data/ai4i2020.csv
+data/day.csv
+data/hour.csv
+data/diabetic_data.csv
+data/default of credit card clients.xls
+data/online_retail_II.xlsx
+data/student-por.csv
+data/student-mat.csv
 *.log

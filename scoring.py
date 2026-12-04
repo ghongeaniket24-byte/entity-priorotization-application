@@ -53,6 +53,27 @@ SCENARIOS_5 = {
 }
 
 
+def weights_for(criteria: list) -> dict:
+    """Baseline weights renormalized over the active criterion subset.
+
+    The paper's 5-criterion baseline is C1 0.40 / C2 0.20 / C3 0.20 /
+    C4 0.10 / C5 0.10 (Highest / Second Highest / Third Highest). When a
+    dataset cannot populate a criterion, drop it and renormalize the rest
+    so the weights still sum to 1.0 — the ordinal scheme is preserved.
+    """
+    total = sum(BASELINE_WEIGHTS_5[c] for c in criteria)
+    return {c: BASELINE_WEIGHTS_5[c] / total for c in criteria}
+
+
+def scenarios_for(criteria: list) -> dict:
+    """Scenario weights renormalized over the active criterion subset."""
+    out = {}
+    for name, w in SCENARIOS_5.items():
+        total = sum(w[c] for c in criteria)
+        out[name] = {c: w[c] / total for c in criteria}
+    return out
+
+
 def rank_scores(df: pd.DataFrame,
                 criteria: list = None) -> pd.DataFrame:
     """Dataset-wide normalized rank scores per criterion (1 = best -> score 1.0).

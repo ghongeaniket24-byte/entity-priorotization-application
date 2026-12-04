@@ -256,3 +256,109 @@
   app.py → Deploy. No password; the click is his.
 - The app is fully runnable locally meanwhile:
   `.venv/bin/streamlit run app.py` (verified serving, HTTP 200).
+
+## Multi-industry expansion — 6 new real-data modes + Outcomes tab (Dec 4, 2026, ~05:40–06:00 PT)
+
+User request (Dec 3, 9:39 PM PT): "Add many other industries so it shows
+its applicable to multiple industries and show results clear on by using
+this what can be improved or something else that helps by using this."
+
+### New modes (all CC BY 4.0, licences verified on the authoritative source
+### page; all extracts < 5 MB; raw files gitignored, NOT committed)
+
+| Mode | Dataset | Entities | Criteria |
+| --- | --- | --- | --- |
+| Manufacturing | AI4I 2020 Predictive Maintenance (UCI 601) | 10,000 machines | C1–C4 (C5 n/a) |
+| Online retail | Online Retail II (UCI 502) | 5,881 customers | C1–C4 (C5 n/a) |
+| Transportation | Bike Sharing days (UCI 275) | 731 days | C1–C4 (C5 n/a) |
+| Finance | Default of Credit Card Clients (UCI 350) | 30,000 cardholders | C1–C5 |
+| Education | Student Performance, Portuguese (UCI 320) | 649 students | C1–C5 |
+| Healthcare | Diabetes 130-US hospitals (UCI 296) | 71,518 patients | C1–C5 |
+
+Plus the existing Synthetic (paper) + DataCo supply chain modes = 8 modes
+total. Criterion mapping is honest per industry (see README + each
+*_aggregation_report.json); a criterion a dataset cannot support is
+labelled "not available", never invented. Baseline weights: the paper's
+5-criterion baseline (C1 0.40 / C2 0.20 / C3 0.20 / C4 0.10 / C5 0.10),
+renormalized over the active subset (scoring.weights_for /
+scenarios_for). Tiers: rank-based volume bands + optional type-based Tier
+6 with the T1 volume override (mode_utils.assign_tiers).
+
+### New files
+- industries.py (mode registry), mode_utils.py (shared tiering),
+  outcomes.py (framework-vs-naive comparison + takeaways),
+  compute_outcomes.py (precomputes data/outcomes_summary.json),
+  aggregate_ai4i.py / aggregate_retail.py / aggregate_bike.py /
+  aggregate_credit.py / aggregate_student.py / aggregate_diabetes.py,
+  data/<key>_entities.csv + data/<key>_aggregation_report.json (6 each),
+  data/outcomes_summary.json.
+- app.py: 12 tabs (added "🎯 Outcomes" after Ranking). Mode switcher is
+  registry-driven; Monte Carlo, Pareto, Verification, Data, Capacity,
+  Analytics, and Ask tabs are all generalized per mode. Fixed two bugs the
+  headless check caught: (1) the Outcomes before/after table used mixed
+  numeric/string columns, which st.dataframe cannot convert to Arrow —
+  all values are now strings; (2) the Capacity tab's line chart hardcoded
+  1,000 points, crashing on modes with < 1,000 entities (bike 731,
+  student 649) — now min(1000, N). Also fixed the Data-tab footer repo
+  link (was the wrong repo name).
+
+### Outcomes tab — what it measures (all computed, none invented)
+Per mode: framework ranking vs naive volume-only ranking on the same
+entities, priority list k = top 5% (min 25, max 500). Metrics: mean/median
+C1 of top-k, top-decile C1 capture share, high-value entities rescued,
+overlap, Tier 1 size/share of volume, Monte Carlo stability (200 iters),
+plus where the top-decile C1 entities live by tier. Cross-industry table
+(7 industries) for the at-a-glance view. Time/cost saved is NOT in the
+data — no number is claimed for it (labelled, not invented).
+
+Cross-industry results (framework top-k mean C1 vs volume-only):
+DataCo +52.7% (rescued 2), AI4I +6.1% (63), Retail +65.6% (33),
+Bike +5.8% (0), Credit +13.4% (8), Student +22.9% (16),
+Diabetes +24.6% (46). Synthetic reference +46.4% (26).
+
+### Honest finding surfaced (not hidden)
+In every mode, most top-decile C1 entities sit OUTSIDE Tiers 1–2
+(DataCo 0% in Tiers 1–2; AI4I 9%; Retail 10%; Bike 0%; Credit 33%;
+Student 44%; Diabetes 32%), so the tier-first rule keeps them out of the
+priority list. The Outcomes tab states this trade-off explicitly per mode
+("the framework trades value for volume at the top; that is the cost of
+the hard tier constraint").
+
+### C2 precision lesson (caught during this build)
+Rounding the volume-share criterion C2 to 4 decimals collapses it to
+0.0000 for nearly every entity (max share ~0.0002 at N=10,000), creating
+massive rank ties. C2 is now kept at 8 decimals (or full precision) in
+all new extracts. The two finished extracts (AI4I, bike) were re-run after
+the fix (AI4I C2 unique values 3 → 246; bike 27 → 696). DataCo's C2 has
+only 102 unique values, but that is genuine (discrete total-quantity
+values + a 40.6% point mass at quantity 1), not a rounding artefact.
+
+### Verification (Dec 4, ~06:00 PT)
+- AppTest headless run across all 8 modes: OK, no exception, Outcomes
+  takeaway present in every mode (after the two bug fixes above).
+- Independent recomputation (plain-pandas rank scores, separate code
+  path): top-3 entities match the engine in all 7 real-data modes.
+- Raw-data spot-checks (one entity per new mode, recomputed from the raw
+  file): AI4I M-2, bike D-2011-01-01, retail R-17857 (total_qty 22,060,
+  mean price 9.3802, C4 0.9259), credit B-28004 (C1 1.2559, C5 1.0,
+  C4 1), student S-339 (G3 19, G3−G1 1, studytime 4), diabetes
+  P-182995079 (C1 85.5, C4 0.5, C5 1.0, 2 encounters) — all exact.
+- Live server: `.venv/bin/streamlit run app.py` → main page HTTP 200,
+  health HTTP 200.
+- verify.py --quick: same 5 known failures as the Dec 3 baseline (anchor
+  rank-1 retention, anchor mean rank, Tier 1 WTRD, scenario B/C anchor
+  rank); all scenario Spearman / mean |Δ| / dominance checks PASS. No new
+  failures introduced.
+- Diabetes extract was 7.1 MB with age/gender/race display columns; the
+  aggregation script was re-run with those columns dropped → 4.4 MB.
+  (The registry's diabetes display_cols is now empty.)
+- Credit C1 has a long tail (max 797, 486 entities > 2) driven by
+  near-zero bills; left as the honest ratio and noted in the report, not
+  winsorized. Retail C1 max 10,953.5 is a genuine single-item price in the
+  raw data (rank-based scoring is robust to it).
+
+### NOT done (per instructions — no push)
+Nothing was pushed to GitHub. The parent will get the user's approval
+before any push. Files to push when approved: the new/changed app files +
+6 extracts + 6 reports + outcomes_summary.json + README + BUILD_LOG.
+Raw files in data/ stay gitignored.
