@@ -1,0 +1,568 @@
+{
+  "modes": {
+    "synthetic": {
+      "n": 1500,
+      "k": 75,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "top_c1": {
+        "framework_mean": 0.7932,
+        "naive_mean": 0.5418,
+        "framework_median": 0.8997,
+        "naive_median": 0.5638,
+        "improvement_pct": 46.4
+      },
+      "high_value": {
+        "threshold_c1": 0.9031,
+        "count_top_decile": 150,
+        "rescued_count": 26,
+        "rescued_mean_c1": 0.9593,
+        "displaced_mean_c1": 0.4461,
+        "framework_capture_share": 0.247,
+        "naive_capture_share": 0.087,
+        "by_tier": {
+          "1": 7,
+          "2": 44,
+          "3": 23,
+          "4": 48,
+          "5": 19,
+          "6": 9
+        },
+        "top_two_tiers_share": 0.34
+      },
+      "overlap": {
+        "both_top_k": 35,
+        "framework_only": 40,
+        "naive_only": 40
+      },
+      "tier1": {
+        "size": 30,
+        "share_of_volume_pct": 21.58
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 268.14
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 0.985,
+        "anchor_rank1_retention": 0.155,
+        "anchor_mean_rank": 2.02,
+        "wtrd_all_pct": 9.94,
+        "cross_tier_violations": 0
+      },
+      "label": "Synthetic (paper)",
+      "entity_noun": "entity",
+      "takeaway": "In synthetic validation, the framework's top-75 entity list has a mean C1 (cost effectiveness) of 0.793, vs 0.542 for a volume-only top-75 \u2014 +46.4% higher. It surfaces 26 high-value entities (top decile of C1 (cost effectiveness)) that volume alone would miss, while the 40 entities it drops average C1 (cost effectiveness) 0.446 vs 0.959 for the ones it brings in. Note the trade-off: only 34% of the top-decile C1 (cost effectiveness) entities sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20136 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value entities. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 entity stays in the top 3 in 98% of runs, and the average within-tier rank moves 9.9% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "dataco": {
+      "n": 20652,
+      "k": 500,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "top_c1": {
+        "framework_mean": 0.1776,
+        "naive_mean": 0.1163,
+        "framework_median": 0.1914,
+        "naive_median": 0.1285,
+        "improvement_pct": 52.67
+      },
+      "high_value": {
+        "threshold_c1": 0.38,
+        "count_top_decile": 2153,
+        "rescued_count": 2,
+        "rescued_mean_c1": 0.3888,
+        "displaced_mean_c1": 0.1069,
+        "framework_capture_share": 0.001,
+        "naive_capture_share": 0.0,
+        "by_tier": {
+          "1": 0,
+          "2": 3,
+          "3": 8,
+          "4": 655,
+          "5": 1076,
+          "6": 411
+        },
+        "top_two_tiers_share": 0.001
+      },
+      "overlap": {
+        "both_top_k": 347,
+        "framework_only": 153,
+        "naive_only": 153
+      },
+      "tier1": {
+        "size": 340,
+        "share_of_volume_pct": 6.71
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 2870.16
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 0.265,
+        "anchor_rank1_retention": 0.175,
+        "anchor_mean_rank": 57.07,
+        "wtrd_all_pct": 14.97,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 DataCo supply chain",
+      "entity_noun": "customer",
+      "takeaway": "In Real data \u2014 DataCo supply chain, the framework's top-500 customer list has a mean Cost Effectiveness (mean profit ratio) of 0.178, vs 0.116 for a volume-only top-500 \u2014 +52.7% higher. It surfaces 2 high-value customers (top decile of Cost Effectiveness (mean profit ratio)) that volume alone would miss, while the 153 customers it drops average Cost Effectiveness (mean profit ratio) 0.107 vs 0.389 for the ones it brings in. Note the trade-off: only 0% of the top-decile Cost Effectiveness (mean profit ratio) customers sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20136 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value customers. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 customer stays in the top 3 in 26% of runs, and the average within-tier rank moves 15.0% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "ai4i": {
+      "n": 10000,
+      "k": 500,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "top_c1": {
+        "framework_mean": 1634.128,
+        "naive_mean": 1540.442,
+        "framework_median": 1600.0,
+        "naive_median": 1500.0,
+        "improvement_pct": 6.08
+      },
+      "high_value": {
+        "threshold_c1": 1746.0,
+        "count_top_decile": 1002,
+        "rescued_count": 63,
+        "rescued_mean_c1": 1918.8889,
+        "displaced_mean_c1": 1500.231,
+        "framework_capture_share": 0.093,
+        "naive_capture_share": 0.052,
+        "by_tier": {
+          "1": 7,
+          "2": 86,
+          "3": 56,
+          "4": 147,
+          "5": 112,
+          "6": 594
+        },
+        "top_two_tiers_share": 0.093
+      },
+      "overlap": {
+        "both_top_k": 210,
+        "framework_only": 290,
+        "naive_only": 290
+      },
+      "tier1": {
+        "size": 83,
+        "share_of_volume_pct": 1.78
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 2581.2
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 0.39,
+        "anchor_rank1_retention": 0.11,
+        "anchor_mean_rank": 33.4,
+        "wtrd_all_pct": 22.76,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 Manufacturing (AI4I machines)",
+      "entity_noun": "machine",
+      "takeaway": "In Real data \u2014 Manufacturing (AI4I machines), the framework's top-500 machine list has a mean Throughput (rotational speed, rpm) of 1634.128, vs 1540.442 for a volume-only top-500 \u2014 +6.1% higher. It surfaces 63 high-value machines (top decile of Throughput (rotational speed, rpm)) that volume alone would miss, while the 290 machines it drops average Throughput (rotational speed, rpm) 1500.231 vs 1918.889 for the ones it brings in. Note the trade-off: only 9% of the top-decile Throughput (rotational speed, rpm) machines sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20136 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value machines. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 machine stays in the top 3 in 39% of runs, and the average within-tier rank moves 22.8% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "retail": {
+      "n": 5881,
+      "k": 294,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "top_c1": {
+        "framework_mean": 5.9502,
+        "naive_mean": 3.5932,
+        "framework_median": 3.745,
+        "naive_median": 2.7116,
+        "improvement_pct": 65.6
+      },
+      "high_value": {
+        "threshold_c1": 5.2,
+        "count_top_decile": 589,
+        "rescued_count": 33,
+        "rescued_mean_c1": 18.5679,
+        "displaced_mean_c1": 2.4393,
+        "framework_capture_share": 0.085,
+        "naive_capture_share": 0.029,
+        "by_tier": {
+          "1": 9,
+          "2": 49,
+          "3": 33,
+          "4": 151,
+          "5": 347
+        },
+        "top_two_tiers_share": 0.098
+      },
+      "overlap": {
+        "both_top_k": 154,
+        "framework_only": 140,
+        "naive_only": 140
+      },
+      "tier1": {
+        "size": 118,
+        "share_of_volume_pct": 42.38
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 482.83
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 0.665,
+        "anchor_rank1_retention": 0.505,
+        "anchor_mean_rank": 3.25,
+        "wtrd_all_pct": 18.94,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 Online retail (Retail II customers)",
+      "entity_noun": "customer",
+      "takeaway": "In Real data \u2014 Online retail (Retail II customers), the framework's top-294 customer list has a mean Average unit price of 5.950, vs 3.593 for a volume-only top-294 \u2014 +65.6% higher. It surfaces 33 high-value customers (top decile of Average unit price) that volume alone would miss, while the 140 customers it drops average Average unit price 2.439 vs 18.568 for the ones it brings in. Note the trade-off: only 10% of the top-decile Average unit price customers sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20135 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value customers. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 customer stays in the top 3 in 66% of runs, and the average within-tier rank moves 18.9% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "bike": {
+      "n": 731,
+      "k": 37,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "top_c1": {
+        "framework_mean": 0.8149,
+        "naive_mean": 0.77,
+        "framework_median": 0.8614,
+        "naive_median": 0.8141,
+        "improvement_pct": 5.84
+      },
+      "high_value": {
+        "threshold_c1": 0.9417,
+        "count_top_decile": 74,
+        "rescued_count": 0,
+        "rescued_mean_c1": null,
+        "displaced_mean_c1": 0.7783,
+        "framework_capture_share": 0.0,
+        "naive_capture_share": 0.0,
+        "by_tier": {
+          "1": 0,
+          "2": 0,
+          "3": 5,
+          "4": 21,
+          "5": 48,
+          "6": 0
+        },
+        "top_two_tiers_share": 0.0
+      },
+      "overlap": {
+        "both_top_k": 20,
+        "framework_only": 17,
+        "naive_only": 17
+      },
+      "tier1": {
+        "size": 14,
+        "share_of_volume_pct": 3.5
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 64.91
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 0.62,
+        "anchor_rank1_retention": 0.565,
+        "anchor_mean_rank": 3.85,
+        "wtrd_all_pct": 20.86,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 Transportation (Bike Sharing days)",
+      "entity_noun": "day",
+      "takeaway": "In Real data \u2014 Transportation (Bike Sharing days), the framework's top-37 day list has a mean Committed demand share (registered / total) of 0.815, vs 0.770 for a volume-only top-37 \u2014 +5.8% higher. Neither list surfaces any top-decile Committed demand share (registered / total) days \u2014 they sit in the low tiers, out of reach of both a volume-only ranking and the tier-first framework. Note the trade-off: only 0% of the top-decile Committed demand share (registered / total) days sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20135 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value days. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 day stays in the top 3 in 62% of runs, and the average within-tier rank moves 20.9% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "credit": {
+      "n": 30000,
+      "k": 500,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "top_c1": {
+        "framework_mean": 0.4804,
+        "naive_mean": 0.4234,
+        "framework_median": 0.3014,
+        "naive_median": 0.1849,
+        "improvement_pct": 13.45
+      },
+      "high_value": {
+        "threshold_c1": 1.0,
+        "count_top_decile": 3535,
+        "rescued_count": 8,
+        "rescued_mean_c1": 1.1557,
+        "displaced_mean_c1": 0.0333,
+        "framework_capture_share": 0.019,
+        "naive_capture_share": 0.016,
+        "by_tier": {
+          "1": 66,
+          "2": 1106,
+          "3": 882,
+          "4": 1140,
+          "5": 341
+        },
+        "top_two_tiers_share": 0.332
+      },
+      "overlap": {
+        "both_top_k": 419,
+        "framework_only": 81,
+        "naive_only": 81
+      },
+      "tier1": {
+        "size": 600,
+        "share_of_volume_pct": 6.37
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 2216.88
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 0.895,
+        "anchor_rank1_retention": 0.73,
+        "anchor_mean_rank": 2.35,
+        "wtrd_all_pct": 17.88,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 Finance (credit-card clients)",
+      "entity_noun": "cardholder",
+      "takeaway": "In Real data \u2014 Finance (credit-card clients), the framework's top-500 cardholder list has a mean Repayment ratio (paid / billed) of 0.480, vs 0.423 for a volume-only top-500 \u2014 +13.4% higher. It surfaces 8 high-value cardholders (top decile of Repayment ratio (paid / billed)) that volume alone would miss, while the 81 cardholders it drops average Repayment ratio (paid / billed) 0.033 vs 1.156 for the ones it brings in. Note the trade-off: only 33% of the top-decile Repayment ratio (paid / billed) cardholders sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20135 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value cardholders. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 cardholder stays in the top 3 in 90% of runs, and the average within-tier rank moves 17.9% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "student": {
+      "n": 649,
+      "k": 32,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "top_c1": {
+        "framework_mean": 16.5938,
+        "naive_mean": 13.5,
+        "framework_median": 17.0,
+        "naive_median": 13.0,
+        "improvement_pct": 22.92
+      },
+      "high_value": {
+        "threshold_c1": 16.0,
+        "count_top_decile": 82,
+        "rescued_count": 16,
+        "rescued_mean_c1": 17.125,
+        "displaced_mean_c1": 11.5789,
+        "framework_capture_share": 0.293,
+        "naive_capture_share": 0.098,
+        "by_tier": {
+          "1": 8,
+          "2": 28,
+          "3": 33,
+          "4": 13,
+          "5": 0
+        },
+        "top_two_tiers_share": 0.439
+      },
+      "overlap": {
+        "both_top_k": 13,
+        "framework_only": 19,
+        "naive_only": 19
+      },
+      "tier1": {
+        "size": 13,
+        "share_of_volume_pct": 4.15
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 32.43
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 1.0,
+        "anchor_rank1_retention": 0.54,
+        "anchor_mean_rank": 1.46,
+        "wtrd_all_pct": 15.11,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 Education (student performance)",
+      "entity_noun": "student",
+      "takeaway": "In Real data \u2014 Education (student performance), the framework's top-32 student list has a mean Final grade (G3, 0\u201320) of 16.594, vs 13.500 for a volume-only top-32 \u2014 +22.9% higher. It surfaces 16 high-value students (top decile of Final grade (G3, 0\u201320)) that volume alone would miss, while the 19 students it drops average Final grade (G3, 0\u201320) 11.579 vs 17.125 for the ones it brings in. Note the trade-off: only 44% of the top-decile Final grade (G3, 0\u201320) students sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20134 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value students. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 student stays in the top 3 in 100% of runs, and the average within-tier rank moves 15.1% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    },
+    "diabetes": {
+      "n": 71518,
+      "k": 500,
+      "criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "top_c1": {
+        "framework_mean": 58.8703,
+        "naive_mean": 47.2555,
+        "framework_median": 58.25,
+        "naive_median": 47.7759,
+        "improvement_pct": 24.58
+      },
+      "high_value": {
+        "threshold_c1": 68.0,
+        "count_top_decile": 7597,
+        "rescued_count": 46,
+        "rescued_mean_c1": 72.7435,
+        "displaced_mean_c1": 42.2903,
+        "framework_capture_share": 0.007,
+        "naive_capture_share": 0.001,
+        "by_tier": {
+          "1": 54,
+          "2": 2386,
+          "3": 1623,
+          "4": 2570,
+          "5": 964
+        },
+        "top_two_tiers_share": 0.321
+      },
+      "overlap": {
+        "both_top_k": 167,
+        "framework_only": 333,
+        "naive_only": 333
+      },
+      "tier1": {
+        "size": 1430,
+        "share_of_volume_pct": 11.55
+      },
+      "rank_movement": {
+        "mean_abs_overall_rank_change": 5109.9
+      },
+      "stability": {
+        "mc_iters": 200,
+        "anchor_top3_retention": 1.0,
+        "anchor_rank1_retention": 0.935,
+        "anchor_mean_rank": 1.07,
+        "wtrd_all_pct": 12.63,
+        "cross_tier_violations": 0
+      },
+      "label": "Real data \u2014 Healthcare (diabetes patients)",
+      "entity_noun": "patient",
+      "takeaway": "In Real data \u2014 Healthcare (diabetes patients), the framework's top-500 patient list has a mean Care intensity (mean procedures per encounter) of 58.870, vs 47.255 for a volume-only top-500 \u2014 +24.6% higher. It surfaces 46 high-value patients (top decile of Care intensity (mean procedures per encounter)) that volume alone would miss, while the 333 patients it drops average Care intensity (mean procedures per encounter) 42.290 vs 72.743 for the ones it brings in. Note the trade-off: only 32% of the top-decile Care intensity (mean procedures per encounter) patients sit in Tiers 1\u20132 \u2014 most are in Tiers 3\u20135 \u2014 so the tier-first rule keeps them out of the priority list even though they are the highest-value patients. The framework trades value for volume at the top; that is the cost of the hard tier constraint. Under weight perturbation the #1 patient stays in the top 3 in 100% of runs, and the average within-tier rank moves 12.6% of tier size \u2014 the priority order is stable, not a coin flip. Time or cost saved is not measured by this data."
+    }
+  },
+  "cross_industry": [
+    {
+      "Industry": "DataCo supply chain",
+      "Entities": 20652,
+      "Priority list (k)": 500,
+      "Framework top-k mean C1": 0.1776,
+      "Volume-only top-k mean C1": 0.1163,
+      "Improvement (%)": 52.67,
+      "High-value rescued": 2,
+      "Framework captures top-decile (%)": 0.1,
+      "Volume-only captures top-decile (%)": 0.0,
+      "Anchor top-3 retention (MC)": 0.265,
+      "WTRD (% of tier)": 14.97,
+      "Tier 1 size": 340
+    },
+    {
+      "Industry": "Manufacturing (AI4I machines)",
+      "Entities": 10000,
+      "Priority list (k)": 500,
+      "Framework top-k mean C1": 1634.128,
+      "Volume-only top-k mean C1": 1540.442,
+      "Improvement (%)": 6.08,
+      "High-value rescued": 63,
+      "Framework captures top-decile (%)": 9.3,
+      "Volume-only captures top-decile (%)": 5.2,
+      "Anchor top-3 retention (MC)": 0.39,
+      "WTRD (% of tier)": 22.76,
+      "Tier 1 size": 83
+    },
+    {
+      "Industry": "Online retail (Retail II customers)",
+      "Entities": 5881,
+      "Priority list (k)": 294,
+      "Framework top-k mean C1": 5.9502,
+      "Volume-only top-k mean C1": 3.5932,
+      "Improvement (%)": 65.6,
+      "High-value rescued": 33,
+      "Framework captures top-decile (%)": 8.5,
+      "Volume-only captures top-decile (%)": 2.9,
+      "Anchor top-3 retention (MC)": 0.665,
+      "WTRD (% of tier)": 18.94,
+      "Tier 1 size": 118
+    },
+    {
+      "Industry": "Transportation (Bike Sharing days)",
+      "Entities": 731,
+      "Priority list (k)": 37,
+      "Framework top-k mean C1": 0.8149,
+      "Volume-only top-k mean C1": 0.77,
+      "Improvement (%)": 5.84,
+      "High-value rescued": 0,
+      "Framework captures top-decile (%)": 0.0,
+      "Volume-only captures top-decile (%)": 0.0,
+      "Anchor top-3 retention (MC)": 0.62,
+      "WTRD (% of tier)": 20.86,
+      "Tier 1 size": 14
+    },
+    {
+      "Industry": "Finance (credit-card clients)",
+      "Entities": 30000,
+      "Priority list (k)": 500,
+      "Framework top-k mean C1": 0.4804,
+      "Volume-only top-k mean C1": 0.4234,
+      "Improvement (%)": 13.45,
+      "High-value rescued": 8,
+      "Framework captures top-decile (%)": 1.9,
+      "Volume-only captures top-decile (%)": 1.6,
+      "Anchor top-3 retention (MC)": 0.895,
+      "WTRD (% of tier)": 17.88,
+      "Tier 1 size": 600
+    },
+    {
+      "Industry": "Education (student performance)",
+      "Entities": 649,
+      "Priority list (k)": 32,
+      "Framework top-k mean C1": 16.5938,
+      "Volume-only top-k mean C1": 13.5,
+      "Improvement (%)": 22.92,
+      "High-value rescued": 16,
+      "Framework captures top-decile (%)": 29.3,
+      "Volume-only captures top-decile (%)": 9.8,
+      "Anchor top-3 retention (MC)": 1.0,
+      "WTRD (% of tier)": 15.11,
+      "Tier 1 size": 13
+    },
+    {
+      "Industry": "Healthcare (diabetes patients)",
+      "Entities": 71518,
+      "Priority list (k)": 500,
+      "Framework top-k mean C1": 58.8703,
+      "Volume-only top-k mean C1": 47.2555,
+      "Improvement (%)": 24.58,
+      "High-value rescued": 46,
+      "Framework captures top-decile (%)": 0.7,
+      "Volume-only captures top-decile (%)": 0.1,
+      "Anchor top-3 retention (MC)": 1.0,
+      "WTRD (% of tier)": 12.63,
+      "Tier 1 size": 1430
+    }
+  ]
+}

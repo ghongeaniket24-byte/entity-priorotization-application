@@ -1,0 +1,33 @@
+{
+  "source": "Student Performance",
+  "source_url": "https://archive.ics.uci.edu/dataset/320",
+  "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+  "citation": "Cortez, P. & Silva, A. (2008)",
+  "raw_rows": 649,
+  "entities": 649,
+  "tier_sizes": {
+    "1": 13,
+    "2": 130,
+    "3": 97,
+    "4": 227,
+    "5": 182
+  },
+  "tier1_studytime_threshold": 4.0,
+  "criterion_mapping": {
+    "C1": "G3 (final grade, 0-20)",
+    "C2": "volume share (studytime / total studytime)",
+    "C3": "1 - failures/4 (academic standing; failures 0-4, clipped at 0)",
+    "C4": "1 - absences/93 (attendance; absences range 0-93 per dataset documentation, clipped at 0)",
+    "C5": "G3 - G1 (grade improvement over the year; may be negative)"
+  },
+  "notes": [
+    "Only student-por.csv (Portuguese subject, 649 students) is used. student-mat.csv (Mathematics subject) is NOT used \u2014 it is a separate subject cohort and mixing the two would double-count students who appear in both.",
+    "studytime has only 4 distinct values (1-4), so tiers use rank-based volume bands with G3 as tiebreaker via mode_utils.assign_tiers; quantile cutoffs would collapse.",
+    "No type-based Tier 6: tiers 1-5 only.",
+    "Observed absences max in student-por.csv is 32 (dataset documentation range is 0-93); the C4 divisor 93 follows the documented range as specified.",
+    "Observed failures max is 3 (documented range 0-4).",
+    "Criterion values are raw (not rank scores); the scoring engine converts them to dataset-wide normalized rank scores, exactly as in synthetic mode.",
+    "C2 (volume share) is kept at full float precision, NOT rounded to 4 decimals \u2014 at 4 decimals the small shares would collapse to ties.",
+    "All five criteria are available in this dataset; no criterion is missing. There is no criterion that this dataset cannot support among C1-C5."
+  ]
+}

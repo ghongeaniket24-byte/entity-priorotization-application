@@ -1,0 +1,32 @@
+{
+  "source": "AI4I 2020 Predictive Maintenance Dataset",
+  "source_url": "https://archive.ics.uci.edu/dataset/601",
+  "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+  "citation": "Matzka, S. (2020). AI4I 2020 Predictive Maintenance Dataset. UCI Machine Learning Repository, dataset 601.",
+  "raw_rows": 10000,
+  "entities": 10000,
+  "tier_sizes": {
+    "1": 83,
+    "2": 826,
+    "3": 620,
+    "4": 1446,
+    "5": 1157,
+    "6": 5868
+  },
+  "t1_threshold_tool_wear_min": 217.0,
+  "tier6_rule": "Type L (low variant) below the Tier 1 Tool wear threshold (volume override above it)",
+  "tier6_type_l_overridden_to_volume_tiers": 132,
+  "criterion_mapping": {
+    "C1": "Rotational speed [rpm] (throughput; higher = more productive)",
+    "C2": "volume share (Tool wear / total Tool wear)",
+    "C3": "Torque [Nm] (load capacity; higher = handles heavier work)",
+    "C4": "1 - Machine failure (1 = no failure recorded, 0 = failure recorded)"
+  },
+  "notes": [
+    "Criterion values are raw (not rank scores); the scoring engine converts them to dataset-wide normalized rank scores, exactly as in synthetic mode.",
+    "C5 (Delivery Performance) is NOT available in this dataset: there is no delivery concept \u2014 machines are not shipped or delivered to customers \u2014 so only C1\u2013C4 are active.",
+    "120 machines have Tool wear of 0 (no accumulated work recorded); their C2 volume share is 0. This is a genuine value, not missing data \u2014 there are no NaNs in any criterion column.",
+    "The detailed failure-type flags (TWF, HDF, PWF, OSF, RNF) are not carried into the extract; only the aggregate Machine failure flag is used (C4).",
+    "Results are descriptive of this dataset, not of the paper's synthetic validation."
+  ]
+}

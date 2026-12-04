@@ -1,0 +1,33 @@
+{
+  "source": "Online Retail II",
+  "source_url": "https://archive.ics.uci.edu/dataset/502",
+  "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+  "citation": "Chen, D. (2015), UCI Machine Learning Repository",
+  "raw_rows": 1067371,
+  "rows_dropped_null_customer_id": 243007,
+  "entities": 5881,
+  "tier_sizes": {
+    "1": 118,
+    "2": 1176,
+    "3": 882,
+    "4": 2058,
+    "5": 1647
+  },
+  "tier1_threshold_total_quantity": 10413.599999999922,
+  "customers_with_negative_total_quantity": 0,
+  "criterion_mapping": {
+    "C1": "mean UnitPrice (Price column) over non-cancelled lines",
+    "C2": "volume share (total quantity / grand total quantity, non-cancelled lines only)",
+    "C3": "average order size (total quantity / distinct non-cancelled invoice count)",
+    "C4": "1 - cancellation rate (cancelled invoices / total invoices; Invoice starting with 'C' is a cancellation)"
+  },
+  "notes": [
+    "C5 (delivery performance) is NOT available in this dataset: there are no delivery dates, so no on-time / delivery criterion can be computed. Active criteria are C1-C4 only.",
+    "Rows with null Customer ID (243007) were dropped before aggregation (standard for this dataset).",
+    "Cancelled lines are counted for C4 only; volume, spend, invoice count and C1 use non-cancelled lines only.",
+    "C1 is the mean UnitPrice over non-cancelled lines (not spend-weighted).",
+    "0 customer(s) have a negative total quantity (returns / adjustments recorded on non-cancelled lines); their C2 is negative and C3 reflects the net quantity.",
+    "Criterion values are raw (not rank scores); the scoring engine converts them to dataset-wide normalized rank scores, exactly as in synthetic mode.",
+    "Results are descriptive of this dataset, not of the paper's synthetic validation."
+  ]
+}

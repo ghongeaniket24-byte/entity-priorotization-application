@@ -1,0 +1,32 @@
+{
+  "source": "Diabetes 130-US hospitals for years 1999-2008",
+  "source_url": "https://archive.ics.uci.edu/dataset/296",
+  "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+  "citation": "Strack, B. et al. (2014)",
+  "raw_rows": 101766,
+  "entities": 71518,
+  "tier_sizes": {
+    "1": 1430,
+    "2": 14304,
+    "3": 10728,
+    "4": 25031,
+    "5": 20025
+  },
+  "tier1_total_time_threshold": 25.0,
+  "criterion_mapping": {
+    "C1": "mean (num_lab_procedures + num_procedures) per encounter (care intensity)",
+    "C2": "volume share (total time_in_hospital / grand total time_in_hospital)",
+    "C3": "average stay length (total time_in_hospital / encounter count)",
+    "C4": "1 - readmission rate (fraction of the patient's encounters with readmitted != 'NO'; readmitted values are '<30', '>30', 'NO')",
+    "C5": "fraction of the patient's encounters with number_emergency == 0 (share of encounters with no preceding emergency visit)"
+  },
+  "notes": [
+    "This is a de-identified teaching dataset; results are descriptive of this dataset.",
+    "Some columns contain '?' (missing) values \u2014 e.g. race, gender, weight, payer_code, medical_specialty. The aggregation uses numeric/count columns only (time_in_hospital, num_lab_procedures, num_procedures, number_emergency, readmitted), so '?' values do not affect any criterion.",
+    "Display columns age / gender / race were dropped from the extract to keep the CSV under 5 MB (it was 7.1 MB with them); the extract keeps only what the app needs plus patient_nbr.",
+    "No type-based Tier 6: tiers 1-5 only.",
+    "Criterion values are raw (not rank scores); the scoring engine converts them to dataset-wide normalized rank scores, exactly as in synthetic mode.",
+    "C2 (volume share) is rounded to 8 decimals, NOT 4 \u2014 at 4 decimals the small shares (max ~0.0002) would collapse to 0.0000 ties; 8 decimals preserves distinct values.",
+    "All five criteria are available in this dataset; no criterion is missing. There is no criterion that this dataset cannot support among C1-C5."
+  ]
+}

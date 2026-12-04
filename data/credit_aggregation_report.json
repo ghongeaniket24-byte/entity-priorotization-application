@@ -1,0 +1,32 @@
+{
+  "source": "Default of Credit Card Clients",
+  "source_url": "https://archive.ics.uci.edu/dataset/350",
+  "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+  "citation": "Yeh, I.-C. & Lien, C.-H. (2009), UCI Machine Learning Repository",
+  "raw_rows": 30000,
+  "entities": 30000,
+  "tier_sizes": {
+    "1": 600,
+    "2": 6000,
+    "3": 4500,
+    "4": 10500,
+    "5": 8400
+  },
+  "tier1_threshold_limit_bal": 500000.0,
+  "c1_zero_bill_guard_rows": 1071,
+  "default_rate": 0.2212,
+  "criterion_mapping": {
+    "C1": "payment ratio (sum PAY_AMT1..6 / sum BILL_AMT1..6); 0 when total bill <= 0",
+    "C2": "volume share (LIMIT_BAL / grand total LIMIT_BAL)",
+    "C3": "average monthly bill (mean BILL_AMT1..6)",
+    "C4": "1 - default flag (1 = no default next month)",
+    "C5": "on-time payment rate (fraction of PAY_0..PAY_6 <= 0; PAY <= 0 means paid on time / no delay)"
+  },
+  "notes": [
+    "All five criteria are available in this dataset; no criterion is missing.",
+    "C1 guard applied to 1071 cardholder(s) with total bill <= 0 (C1 set to 0).",
+    "Criterion values are raw (not rank scores); the scoring engine converts them to dataset-wide normalized rank scores, exactly as in synthetic mode.",
+    "PAY values: -2 = paid in full early, -1 = paid on time, 0 = revolving (paid on time, balance carried), 1+ = months of payment delay. C5 treats PAY <= 0 as on time.",
+    "Results are descriptive of this dataset, not of the paper's synthetic validation."
+  ]
+}
