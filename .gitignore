@@ -1,0 +1,6 @@
+# .gitignore — entity-prioritization-dashboard
+.venv/
+__pycache__/
+*.pyc
+data/DataCoSupplyChainDataset.csv
+*.log

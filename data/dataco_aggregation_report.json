@@ -1,0 +1,37 @@
+{
+  "source": "DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS",
+  "doi": "10.17632/8gx2fvg2k6.5",
+  "license": "CC BY 4.0 (Mendeley deposit; Kaggle mirror lists CC0 \u2014 see BUILD_LOG.md)",
+  "citation": "Constante, Silva & Pereira (2019), Mendeley Data V5",
+  "raw_rows": 180519,
+  "raw_orders": 65752,
+  "customers": 20652,
+  "date_range": [
+    "2015-01-01 00:00:00",
+    "2018-01-31 23:38:00"
+  ],
+  "tier_quantity_edges": {
+    "T1_threshold_quantity": 65.0
+  },
+  "tier6_rule": "Home Office segment below the Tier 1 quantity threshold (volume override above it)",
+  "tier_sizes": {
+    "1": 340,
+    "2": 3402,
+    "3": 2551,
+    "4": 5953,
+    "5": 4763,
+    "6": 3643
+  },
+  "tier6_home_office_overridden_to_volume_tiers": 75,
+  "criterion_mapping": {
+    "C1": "mean Order Item Profit Ratio",
+    "C2": "volume share (total quantity / grand total)",
+    "C3": "average order size (total quantity / order count)",
+    "C4": "1 - cancellation rate (Delivery Status='Shipping canceled')",
+    "C5": "on-time rate (Advance shipping + Shipping on time / non-canceled lines)"
+  },
+  "notes": [
+    "Criterion values are raw (not rank scores); the scoring engine converts them to dataset-wide normalized rank scores, exactly as in synthetic mode.",
+    "The dataset's collection process is not fully documented; it is a widely used public teaching dataset. Results are descriptive of this dataset, not of the paper's synthetic validation."
+  ]
+}
