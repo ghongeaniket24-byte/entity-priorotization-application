@@ -125,14 +125,22 @@ if "mode_key" not in st.session_state:
     st.session_state["mode_key"] = _mode_key_from_query() or "synthetic"
 
 
+def _clear_ask_answer() -> None:
+    # A mode change invalidates the last Ask answer: the Ask tab must never
+    # show an answer computed for a different mode than the one selected.
+    st.session_state["ask_last_q"] = None
+
+
 def _mode_changed_from_radio() -> None:
     st.session_state["mode_key"] = \
         KEY_BY_MODE_LABEL[st.session_state["mode_radio"]]
+    _clear_ask_answer()
 
 
 def _mode_changed_from_select() -> None:
     st.session_state["mode_key"] = \
         KEY_BY_MODE_LABEL[st.session_state["mode_select"]]
+    _clear_ask_answer()
 
 
 # Sync both widgets from the source of truth BEFORE either widget is
@@ -901,7 +909,8 @@ with tab_ask:
     if st.button("Ask"):
         st.session_state["ask_last_q"] = q
     # The last answer stays visible across reruns (e.g. weight changes)
-    # until a new question is submitted.
+    # until a new question is submitted — except on a dataset-mode change,
+    # which clears it (see _clear_ask_answer).
     if st.session_state.get("ask_last_q") is not None:
         ans, table = answer_query(st.session_state["ask_last_q"])
         st.write(ans)
