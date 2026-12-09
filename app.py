@@ -1,6 +1,7 @@
 """P1 Reference-Implementation Dashboard (Streamlit).
 
-Eight modes (sidebar switcher):
+Eight modes (sidebar switcher + main-area selector; shareable via
+``?mode=<key>``, e.g. ``?mode=dataco``):
 - Synthetic (paper) — DEFAULT. The paper's synthetic dataset (seed 20260101),
   1,500 records, 4 active criteria (C4 not generated). All verification
   targets are the paper's reported numbers.
@@ -98,15 +99,64 @@ def maybe_redact(entity_id: str, redact: bool) -> str:
     return f"{prefix}-****"
 
 
+# ------------------------------------------- mode selection (shared) ----
+# The mode is the app's primary control, so it lives in TWO places: the
+# sidebar radio (desktop) and a selectbox in the main area (visible on
+# phones, where the sidebar is collapsed behind a menu). Both widgets are
+# kept in sync through a single session-state source of truth, and the
+# current mode is written to the URL (?mode=<key>) so a shared link opens
+# the mode it was shared from instead of always landing on Synthetic.
+MODE_OPTIONS = ["Synthetic (paper)"] + MODE_LABELS
+LABEL_BY_MODE_KEY = {"synthetic": "Synthetic (paper)",
+                     **{m["key"]: m["label"] for m in MODES}}
+KEY_BY_MODE_LABEL = {v: k for k, v in LABEL_BY_MODE_KEY.items()}
+
+
+def _mode_key_from_query() -> str | None:
+    """Mode key from ?mode=<key>, or None when absent/invalid."""
+    qp = st.query_params.get("mode")
+    if qp is None:
+        return None
+    val = qp[0] if isinstance(qp, list) else qp
+    return val if val in LABEL_BY_MODE_KEY else None
+
+
+if "mode_key" not in st.session_state:
+    st.session_state["mode_key"] = _mode_key_from_query() or "synthetic"
+
+
+def _mode_changed_from_radio() -> None:
+    st.session_state["mode_key"] = \
+        KEY_BY_MODE_LABEL[st.session_state["mode_radio"]]
+
+
+def _mode_changed_from_select() -> None:
+    st.session_state["mode_key"] = \
+        KEY_BY_MODE_LABEL[st.session_state["mode_select"]]
+
+
+# Sync both widgets from the source of truth BEFORE either widget is
+# created in this run (setting a widget key after its widget exists in
+# the same run raises). The callbacks above are idempotent, so it is
+# harmless if a programmatic change also fires the other widget's
+# on_change.
+_mode_label = LABEL_BY_MODE_KEY[st.session_state["mode_key"]]
+st.session_state["mode_radio"] = _mode_label
+st.session_state["mode_select"] = _mode_label
+
 # ---------------------------------------------------------------- sidebar -
 st.sidebar.header("Dataset mode")
 mode = st.sidebar.radio(
     "Mode",
-    ["Synthetic (paper)"] + MODE_LABELS,
-    index=0,
+    MODE_OPTIONS,
+    key="mode_radio",
+    on_change=_mode_changed_from_radio,
     help="Synthetic is the paper's dataset (default). Real data are public "
          "datasets, one per industry, shown separately.")
 synthetic = mode.startswith("Synthetic")
+
+# Keep the URL shareable: a link copied now carries the current mode.
+st.query_params["mode"] = st.session_state["mode_key"]
 
 if synthetic:
     criteria = CRITERIA
@@ -178,6 +228,18 @@ st.title("Entity Prioritization — Decision Support Dashboard")
 st.caption("Two-stage framework (growth-tier pre-sort + weighted multi-criteria "
            "scoring) with Monte Carlo validation. Research prototype — see the "
            "Verification and Data tabs for what is paper-faithful and what is not.")
+# Main-area mode selector: the same control as the sidebar radio, kept in
+# sync with it. On phones the sidebar is collapsed behind a menu, so this
+# is the mode switcher a mobile visitor actually sees. The URL carries
+# ?mode=<key>, so a shared link opens the mode it was shared from.
+mode = st.selectbox(
+    "Dataset mode",
+    MODE_OPTIONS,
+    key="mode_select",
+    on_change=_mode_changed_from_select,
+    help="Same as the sidebar switcher on wide screens. The link in the "
+         "address bar carries the mode (?mode=...), so sharing it opens "
+         "this mode.")
 if synthetic:
     st.info("**Synthetic (paper) mode.** 1,500 synthetic entity-location records "
             f"(seed {seed}), 4 active criteria (C4 Operational Compliance not "
@@ -826,11 +888,22 @@ with tab_ask:
     st.subheader("Ask the dataset (conversational AI — parser)")
     st.caption("A structured natural-language parser over the ranked dataset "
                "(paper §3.11 item 4). No cloud model is called; queries are "
-               "matched to intents and answered from the data.")
+               "matched to intents and answered from the data. Press Enter "
+               "or click Ask to submit.")
+
+    def _submit_ask() -> None:
+        # Enter in the question box submits it.
+        st.session_state["ask_last_q"] = st.session_state.get("ask_q", "")
+
     q = st.text_input("Ask a question", value="",
-                      placeholder="e.g. top 10 in tier 1")
+                      placeholder="e.g. top 10 in tier 1",
+                      key="ask_q", on_change=_submit_ask)
     if st.button("Ask"):
-        ans, table = answer_query(q)
+        st.session_state["ask_last_q"] = q
+    # The last answer stays visible across reruns (e.g. weight changes)
+    # until a new question is submitted.
+    if st.session_state.get("ask_last_q") is not None:
+        ans, table = answer_query(st.session_state["ask_last_q"])
         st.write(ans)
         if table is not None:
             st.dataframe(table, width="stretch", hide_index=True)
